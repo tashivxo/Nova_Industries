@@ -19,16 +19,17 @@ All motion is reverse-engineered from the live Framer bundles, so the timings ar
 
 ## Stack
 
-- Astro (static) + React islands + Tailwind CSS v4 + Motion
-- Cloudflare Workers static assets via Wrangler (`nova-industries`)
+- Astro (static) + React islands + Tailwind CSS v4 + Motion, hosted on Vercel (project `nova-industries`, domain https://novaindustries.dev)
 
 ## Deploy
 
-```bash
-npm run build
-npx wrangler login   # once, for your Cloudflare account
-npm run deploy
-```
+Pushing to `main` deploys production via Vercel Git integration; pull requests get preview URLs.
 
-If Wrangler is not logged in, `npx wrangler deploy --temporary` publishes a short-lived preview you can claim in the Cloudflare dashboard.
+Local development:
+
+```bash
+npm run dev
+npm run build
+npm run preview
+```
 
